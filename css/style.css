@@ -1,0 +1,264 @@
+/* ============================================================
+   style.css – GIAO DIỆN CỦA CẢ WEBSITE MILKTEA
+   Nạp sau bootstrap.min.css để ghi đè.
+
+   1. Màu sắc và chữ          6. Trang chủ
+   2. Nút bấm                 7. Trang sản phẩm
+   3. Header & footer         8. Trang chi tiết + hộp chọn món
+   4. Thẻ sản phẩm            9. Giỏ hàng & thanh toán
+   5. Khung chung            10. Giới thiệu & liên hệ
+                             11. Điện thoại & máy tính bảng
+   ============================================================ */
+
+
+/* ---------- 1. MÀU SẮC VÀ CHỮ ---------- */
+:root {
+  --pink:  #F6DCE4;   /* màu chính – hồng pastel */
+  --cream: #FFF8F0;   /* màu nền – kem sữa */
+  --milk:  #C58D6D;   /* màu phụ – nâu sữa */
+  --tea:   #80513B;   /* màu thương hiệu – nâu trà */
+  --peach: #EC9BAF;   /* màu nhấn – hồng đào */
+  --ink:   #49352F;   /* màu chữ – nâu đậm */
+  --soft:  #8A6F63;   /* chữ phụ */
+  --line:  #EFE1D6;   /* đường viền */
+}
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+h1, h2, h3, h4, .logo {
+  font-family: 'Baloo 2', sans-serif;
+  color: var(--ink);
+  font-weight: 700;
+}
+h1 { font-size: clamp(32px, 5vw, 50px); }
+h2 { font-size: clamp(26px, 3.4vw, 36px); }
+a { color: inherit; }
+.note { font-size: 13px; color: var(--soft); }
+
+
+/* ---------- 2. NÚT BẤM ---------- */
+.btn-mt {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 10px 22px;
+  border: 1.5px solid var(--tea); border-radius: 99px;
+  background: var(--tea); color: #fff;
+  font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.btn-mt:hover { opacity: .9; color: #fff; }
+.btn-mt.outline { background: transparent; color: var(--tea); }
+.btn-mt.outline:hover { background: var(--pink); }
+.btn-mt.accent { background: var(--peach); border-color: var(--peach); color: #3a1d22; }
+.link-btn { background: none; border: 0; padding: 4px 0; color: var(--soft); text-decoration: underline; font-size: 14px; }
+
+
+/* ---------- 3. HEADER & FOOTER ---------- */
+.announcement { background: var(--tea); color: var(--cream); text-align: center; font-size: 14px; padding: 8px 16px; }
+.announcement b { color: #ffd6e0; }
+
+.navbar { background: var(--cream); border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; color: var(--tea) !important; text-decoration: none; }
+.logo img { width: 42px; height: 42px; border-radius: 12px; }
+.navbar .nav-link { color: var(--ink); font-weight: 500; border-radius: 99px; padding: 8px 14px !important; }
+.navbar .nav-link.active { background: var(--pink); color: var(--tea); }
+.search-box { margin-left: auto; margin-right: 12px; }
+.search-box input { width: 280px; border: 1.5px solid var(--line); border-radius: 99px; padding: 9px 16px; background: #fff; }
+
+.icon-btn {
+  position: relative; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: var(--pink);
+}
+.icon-btn img { width: 22px; height: 22px; }
+.count {
+  position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 10px; background: var(--peach); color: #3a1d22;
+  font-size: 12px; font-weight: 700; display: grid; place-items: center;
+}
+
+footer { background: var(--ink); color: #f4e6dc; margin-top: 40px; padding-top: 48px; }
+footer h3 { color: var(--pink); font-size: 19px; }
+footer a { display: block; padding: 3px 0; text-decoration: none; opacity: .85; }
+footer .logo { color: var(--pink) !important; }
+.copyright { border-top: 1px solid rgba(255,255,255,.15); text-align: center; padding: 14px; margin-top: 32px; font-size: 13px; opacity: .75; }
+
+
+/* ---------- 4. THẺ SẢN PHẨM ---------- */
+.p-card {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column;
+  background: #fff; border: 1px solid var(--line); border-radius: 22px;
+  padding: 12px 12px 16px;
+  transition: transform .2s;
+}
+.p-card:hover { transform: translateY(-4px); }
+.p-pic img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.p-card h3 { font-size: 17px; margin: 12px 4px 2px; }
+.p-card h3 a { text-decoration: none; }
+.p-price { color: var(--tea); font-weight: 600; margin: 0 4px 12px; }
+.p-actions { display: flex; gap: 8px; margin-top: auto; }
+.p-actions .btn-mt { flex: 1; padding: 8px; font-size: 14px; }
+.p-label { position: absolute; top: 20px; left: 20px; z-index: 1; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--peach); color: #3a1d22; }
+.p-label.new { background: var(--milk); color: #fff; }
+.p-fav { position: absolute; top: 16px; right: 16px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.p-fav img { width: 20px; height: 20px; }
+.p-fav.active { background: var(--peach); }
+
+
+/* ---------- 5. KHUNG CHUNG ---------- */
+.section { padding: 56px 0; }
+.section.pink { background: var(--pink); }
+.section-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.section-head p { margin: 0; color: var(--soft); }
+.breadcrumb-mt { font-size: 14px; color: var(--soft); margin-bottom: 8px; }
+.breadcrumb-mt a { text-decoration: none; }
+.box { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.box-title { font-size: 24px; }
+.empty-state { text-align: center; padding: 48px 16px; color: var(--soft); }
+.form-control, .form-select { border-radius: 14px; min-height: 46px; border: 1.5px solid var(--line); }
+.form-control:focus, .form-select:focus { border-color: var(--peach); box-shadow: 0 0 0 .2rem rgba(236,155,175,.3); }
+
+.mt-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 2000;
+  transform: translate(-50%, 120px); transition: transform .3s;
+  background: var(--ink); color: var(--cream); padding: 12px 20px; border-radius: 99px;
+}
+.mt-toast.show { transform: translate(-50%, 0); }
+.modal-content { border-radius: 28px; border: 0; }
+
+
+/* ---------- 6. TRANG CHỦ ---------- */
+.hero { background: var(--pink); padding: 40px 0; }
+.hero .slogan { font-family: 'Baloo 2', sans-serif; color: var(--tea); font-size: 22px; font-weight: 700; }
+.hero .lead { color: var(--soft); margin: 14px 0 24px; }
+.hero-img { width: 100%; border-radius: 28px; box-shadow: 0 18px 40px rgba(128,81,59,.15); }
+
+/* Carousel: các banner xếp ngang, cuộn bằng JS */
+.mt-carousel { position: relative; }
+.carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 28px; scrollbar-width: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; position: relative; aspect-ratio: 8 / 3; }
+.slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right; }
+.slide-text { position: relative; width: 50%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 40px 56px; }
+.carousel-prev, .carousel-next { position: absolute; top: 45%; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--tea); font-size: 22px; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.carousel-prev { left: 10px; }
+.carousel-next { right: 10px; }
+.carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.carousel-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 5px; background: var(--line); }
+.carousel-dots button.active { width: 24px; background: var(--tea); }
+
+.cat-card { display: block; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 14px; text-align: center; text-decoration: none; }
+.cat-card img { width: 100%; border-radius: 16px; }
+.cat-card h3 { margin: 10px 0 2px; font-size: 20px; }
+.cat-card span { color: var(--soft); font-size: 14px; }
+
+.promo { background: var(--tea); color: var(--cream); border-radius: 28px; overflow: hidden; }
+.promo h2 { color: var(--cream); }
+.promo-text { padding: 40px; }
+.promo img { width: 100%; height: 100%; object-fit: cover; }
+.code { display: inline-block; border: 2px dashed var(--pink); border-radius: 12px; padding: 6px 14px; font-weight: 700; margin: 8px 0 16px; }
+
+.info-card { height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.info-card p { color: var(--soft); margin: 6px 0 0; font-size: 15px; }
+.stars { color: #e7a33c; }
+
+
+/* ---------- 7. TRANG SẢN PHẨM ---------- */
+.filter-box { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 18px; position: sticky; top: 20px; }
+.filter-box h3 { font-size: 16px; margin: 14px 0 6px; }
+.filter-box h3:first-child { margin-top: 0; }
+.opt { display: flex; align-items: center; gap: 10px; min-height: 38px; cursor: pointer; }
+.opt input { width: 18px; height: 18px; accent-color: var(--tea); }
+.toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+.toolbar .form-control { flex: 1; min-width: 200px; }
+.toolbar .form-select { width: auto; }
+
+
+/* ---------- 8. TRANG CHI TIẾT + HỘP CHỌN MÓN ---------- */
+.detail-img { width: 100%; border-radius: 28px; }
+.detail-desc { color: var(--soft); }
+.detail-price { font-family: 'Baloo 2', sans-serif; font-size: 28px; font-weight: 700; color: var(--tea); }
+.detail-price small { font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 400; color: var(--soft); }
+
+.opt-group { margin: 14px 0; }
+.opt-group h4 { font-size: 16px; margin-bottom: 8px; }
+.opt-group h4 small { font-weight: 400; color: var(--soft); }
+
+/* Nút lựa chọn: ẩn ô tròn/ô vuông, tô màu khi được chọn */
+.chip { display: inline-block; margin: 0 6px 8px 0; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; }
+.chip span { display: inline-block; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 99px; background: #fff; }
+.chip small { color: var(--soft); }
+.chip input:checked + span { border-color: var(--tea); background: var(--pink); color: var(--tea); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--peach); }
+
+.qty { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 99px; background: #fff; }
+.qty button { width: 40px; height: 40px; border: 0; background: none; font-size: 20px; color: var(--tea); }
+.qty input, .qty span { width: 44px; text-align: center; border: 0; font-weight: 600; }
+
+.total-box { display: flex; justify-content: space-between; align-items: center; background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: 12px 18px; margin: 16px 0; }
+.total-box b { font-family: 'Baloo 2', sans-serif; font-size: 26px; color: var(--tea); }
+
+.quick-img { width: 100%; border-radius: 22px; }
+.quick-title { font-size: 30px; padding-right: 30px; }
+.quick-close { position: absolute; top: 18px; right: 18px; z-index: 2; }
+
+
+/* ---------- 9. GIỎ HÀNG & THANH TOÁN ---------- */
+.steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 24px; font-size: 14px; }
+.steps span { padding: 6px 14px; border-radius: 99px; background: #fff; border: 1px solid var(--line); }
+.steps span.active { background: var(--tea); color: #fff; }
+
+.cart-item { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.cart-item img { width: 84px; height: 84px; object-fit: cover; border-radius: 16px; }
+.cart-right { display: grid; gap: 6px; justify-items: end; }
+
+.summary > div { display: flex; justify-content: space-between; padding: 5px 0; }
+.grand-total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 12px !important; font-weight: 700; font-size: 20px; color: var(--tea); }
+.coupon-form { display: flex; gap: 8px; margin: 14px 0 4px; }
+.coupon-form .btn-mt { white-space: nowrap; padding: 8px 16px; }
+
+.order-line { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.pay-option { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; cursor: pointer; }
+.success-img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; }
+
+
+/* ---------- 10. GIỚI THIỆU & LIÊN HỆ ---------- */
+.round-img { width: 100%; border-radius: 28px; }
+.steps-list div { display: flex; gap: 12px; margin-bottom: 14px; }
+.steps-list b.num { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--peach); display: grid; place-items: center; }
+.value-card { height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.value-card h3 { color: var(--tea); font-size: 20px; }
+.value-card p { color: var(--soft); margin: 0; }
+.map { border-radius: 18px; border: 1px solid var(--line); overflow: hidden; }   /* bo góc cho bản đồ */
+.map iframe { width: 100%; height: 260px; border: 0; display: block; }
+
+
+/* ---------- 11. ĐIỆN THOẠI & MÁY TÍNH BẢNG ---------- */
+@media (max-width: 991px) {
+  .search-box { margin: 10px 0; }
+  .search-box input { width: 100%; }
+  .filter-box { position: static; }
+  .slide-text { width: 50%; padding: 24px; }
+  .slide-text h3 { font-size: 22px; }
+  .slide-text p { font-size: 14px; }
+}
+
+@media (max-width: 600px) {
+  .logo { font-size: 24px; }
+  .section { padding: 36px 0; }
+  .slide { aspect-ratio: auto; display: flex; flex-direction: column; }
+  .slide img { position: static; height: 170px; order: 2; }
+  .slide-text { width: 100%; padding: 22px 22px 8px; }
+  .carousel-prev, .carousel-next { top: auto; bottom: 100px; }
+  .p-actions { flex-direction: column; }
+  .p-card h3 { font-size: 15px; }
+  .cart-item { grid-template-columns: 64px 1fr; }
+  .cart-item img { width: 64px; height: 64px; }
+  .cart-right { grid-column: 1 / -1; grid-template-columns: auto auto auto; justify-content: space-between; align-items: center; }
+  .promo-text { padding: 28px; }
+  .quick-img { height: 220px; object-fit: cover; }
+  .quick-title { font-size: 26px; }
+}

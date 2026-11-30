@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MILKTEA – Sweetness in every sip!</title>
+  <link rel="icon" href="assets/images/logo/favicon.png">
+
+  <!-- Font chữ, Bootstrap và CSS của MILKTEA -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- ===== THANH THÔNG BÁO ===== -->
+  <div class="announcement">Ưu đãi tuần này: nhập mã <b>MILKTEA10</b> giảm 10% · Miễn phí giao hàng cho đơn từ 200.000đ</div>
+
+  <!-- ===== HEADER ===== -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="logo" href="index.html"><img src="assets/images/logo/logo-milktea.png" alt="">MILKTEA</a>
+
+      <div class="d-flex gap-2 order-lg-3">
+        <a class="icon-btn" href="products.html?fav=1" title="Yêu thích"><img src="assets/icons/heart.svg" alt="Yêu thích"><span class="count" id="fav-count">0</span></a>
+        <a class="icon-btn" href="cart.html" title="Giỏ hàng"><img src="assets/icons/cart.svg" alt="Giỏ hàng"><span class="count" id="cart-count">0</span></a>
+        <button class="icon-btn d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Mở menu"><img src="assets/icons/menu.svg" alt=""></button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" data-page="home" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="products" href="products.html">Sản phẩm</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="about" href="about.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="contact" href="contact.html">Liên hệ</a></li>
+        </ul>
+        <form class="search-box" id="header-search">
+          <input type="search" id="header-search-input" placeholder="Tìm đồ uống…" aria-label="Tìm đồ uống">
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <div class="slogan">Sweetness in every sip!</div>
+            <h1>Một chút ngọt ngào trong từng ngụm trà</h1>
+            <p class="lead">24 món trà sữa, trà trái cây, matcha và đồ uống đặc biệt – tùy chỉnh size, đường, đá và topping theo đúng khẩu vị của bạn.</p>
+            <a class="btn-mt" href="products.html">Xem menu</a>
+            <a class="btn-mt outline ms-2" href="about.html">Câu chuyện MILKTEA</a>
+          </div>
+          <div class="col-lg-6">
+            <img class="hero-img" src="assets/images/banner/hero-main.jpg" alt="Ba ly trà sữa MILKTEA">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carousel 4 banner -->
+    <section class="section">
+      <div class="container">
+        <div class="mt-carousel">
+          <div class="carousel-track">
+          <div class="slide">
+            <img src="assets/images/banner/slide-01.jpg" alt="">
+            <div class="slide-text"><h3>Giảm 10% toàn menu</h3><p>Nhập mã MILKTEA10 ở giỏ hàng, áp dụng cho mọi đồ uống.</p><a class="btn-mt" href="products.html">Khám phá</a></div>
+          </div>
+          <div class="slide">
+            <img src="assets/images/banner/slide-02.jpg" alt="">
+            <div class="slide-text"><h3>Bộ sưu tập trà trái cây</h3><p>Đào, vải, dâu, chanh dây, xoài, dưa hấu – trái cây thật.</p><a class="btn-mt" href="products.html?cat=fruit">Khám phá</a></div>
+          </div>
+          <div class="slide">
+            <img src="assets/images/banner/slide-03.jpg" alt="">
+            <div class="slide-text"><h3>Matcha mùa mới</h3><p>Matcha Nhật đánh tay, sáu cách thưởng thức.</p><a class="btn-mt" href="products.html?cat=matcha">Khám phá</a></div>
+          </div>
+          <div class="slide">
+            <img src="assets/images/banner/slide-04.jpg" alt="">
+            <div class="slide-text"><h3>Đồ uống đặc biệt</h3><p>Kem cheese, đường đen, trà sữa nướng khò lửa.</p><a class="btn-mt" href="products.html?cat=special">Khám phá</a></div>
+          </div>
+          </div>
+          <button class="carousel-prev" type="button" aria-label="Ảnh trước">‹</button>
+          <button class="carousel-next" type="button" aria-label="Ảnh sau">›</button>
+          <div class="carousel-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Danh mục -->
+    <section class="section pt-0">
+      <div class="container">
+        <div class="section-head"><div><h2>Danh mục đồ uống</h2><p>Bốn nhóm, mỗi nhóm sáu món.</p></div></div>
+        <div class="row g-3" id="home-categories"></div>
+      </div>
+    </section>
+
+    <!-- Bán chạy -->
+    <section class="section pink">
+      <div class="container">
+        <div class="section-head">
+          <div><h2>Bán chạy nhất</h2><p>Những ly được gọi nhiều nhất tại quầy.</p></div>
+          <a class="btn-mt outline" href="products.html">Xem tất cả</a>
+        </div>
+        <div class="row g-3" id="home-best"></div>
+      </div>
+    </section>
+
+    <!-- Ưu đãi -->
+    <section class="section">
+      <div class="container">
+        <div class="promo row g-0">
+          <div class="col-md-7 promo-text">
+            <h2>Thứ Hai vui vẻ: giảm 20.000đ</h2>
+            <p>Áp dụng cho đơn từ 100.000đ. Nhập mã ở bước giỏ hàng.</p>
+            <div class="code">GIAM20K</div><br>
+            <a class="btn-mt accent" href="products.html">Đặt ngay</a>
+          </div>
+          <div class="col-md-5"><img src="assets/images/banner/promotion.jpg" alt=""></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Món mới -->
+    <section class="section pt-0">
+      <div class="container">
+        <div class="section-head"><div><h2>Món mới</h2><p>Vừa lên menu mùa này.</p></div></div>
+        <div class="row g-3" id="home-new"></div>
+      </div>
+    </section>
+
+    <!-- Vì sao chọn MILKTEA -->
+    <section class="section pink">
+      <div class="container">
+        <h2 class="mb-4">Vì sao chọn MILKTEA</h2>
+        <div class="row g-3">
+          <div class="col-6 col-lg-3"><div class="info-card"><h3>Lá trà chọn lọc</h3><p>Hồng trà, ô long và matcha được ủ mới mỗi sáng.</p></div></div>
+          <div class="col-6 col-lg-3"><div class="info-card"><h3>Topping trong ngày</h3><p>Trân châu, pudding và thạch làm mới theo từng mẻ.</p></div></div>
+          <div class="col-6 col-lg-3"><div class="info-card"><h3>Giao nhanh</h3><p>Miễn phí giao cho đơn từ 200.000đ.</p></div></div>
+          <div class="col-6 col-lg-3"><div class="info-card"><h3>Tùy chỉnh theo ý</h3><p>3 size, 5 mức đường, 3 mức đá và 5 loại topping.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Đánh giá của khách hàng -->
+    <section class="section">
+      <div class="container">
+        <h2 class="mb-4">Khách hàng nói gì</h2>
+        <div class="row g-3">
+          <div class="col-md-4"><div class="info-card"><div class="stars">★★★★★</div><p>Trà sữa đường đen thơm, trân châu dẻo vừa.</p><b>Nguyễn Văn An</b></div></div>
+          <div class="col-md-4"><div class="info-card"><div class="stars">★★★★★</div><p>Chọn được 30% đường nên uống không bị ngấy.</p><b>Trần Hoàng Bảo Ngọc</b></div></div>
+          <div class="col-md-4"><div class="info-card"><div class="stars">★★★★☆</div><p>Trà đào cam sả tươi, giao tới vẫn ngon.</p><b>Lê Thị Hồng Anh</b></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <a class="logo" href="index.html">MILKTEA</a>
+          <p>Sweetness in every sip! Trà sữa pha mới mỗi ngày, ngọt vừa đủ theo ý bạn.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3>Menu</h3>
+          <a href="products.html?cat=milk">Trà sữa</a>
+          <a href="products.html?cat=fruit">Trà trái cây</a>
+          <a href="products.html?cat=matcha">Matcha</a>
+          <a href="products.html?cat=special">Đồ uống đặc biệt</a>
+        </div>
+        <div class="col-6 col-md-2">
+          <h3>MILKTEA</h3>
+          <a href="about.html">Giới thiệu</a>
+          <a href="contact.html">Liên hệ</a>
+          <a href="cart.html">Giỏ hàng</a>
+          <a href="checkout.html">Đơn hàng</a>
+        </div>
+        <div class="col-md-2">
+          <h3>Mở cửa</h3>
+          <p>8:00 – 22:00<br>Hằng ngày</p>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 MILKTEA · Website đồ án môn Thiết kế Web – đơn hàng là mô phỏng</div>
+  </footer>
+
+  <!-- Thư viện -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Dữ liệu và hàm dùng chung -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <!-- Code riêng của trang này -->
+  <script src="js/home.js"></script>
+</body>
+</html>
